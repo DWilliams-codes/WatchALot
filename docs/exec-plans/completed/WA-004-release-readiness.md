@@ -215,3 +215,123 @@ therefore `git diff --check` cannot provide a candidate-file diff check yet.
 The local MVP remains synthetic/loopback-only and non-production. This plan
 remains active and awaits Architect `CONFORMS` or `BLOCK`, then independent
 Reviewer verdict, and finally the Lead decision; it must not be moved yet.
+
+## Resumption evidence (2026-08-18; capture-only handoff)
+
+Acceptance criterion 1 is historical evidence from the original approved
+implementation: local Git initialization occurred only because `.git` was then
+absent. This resumption did not initialize, configure, stage, commit, push, or
+otherwise mutate Git. Criterion 6 is now assessed against the approved
+`e339d0d` baseline; it is not a claim that the configured CI workflow has run
+for a publishable candidate SHA.
+
+The Architect-approved capture attempt used only exact ignored
+`tmp/wa004-*` fixtures: an isolated SQLite database, media root, logs, a
+capture-only settings module, and middleware placed after Django
+authentication. It created one synthetic age-attested `wa004_capture_adult`
+user with an unusable password and automatic local session, with unique capture
+session/CSRF cookie names. It selected unused loopback ports 8124 and 5274;
+existing listeners on 8000 and 5173 were not touched. No password was typed or
+transmitted and no age form was viewed or submitted.
+
+The required in-app browser binding returned exactly `Browser is not available:
+iab` before navigation. The mandatory Browser contract forbids substituting a
+different browser surface in that situation, so the capture could not set a
+390x844 viewport, assert authenticated visual state/overflow, or produce the
+PNG. No screenshot, token, real identity, password, provider call, or external
+data was produced. This is a functional environment blocker for criterion 5,
+not a product failure and not grounds to fabricate visual evidence.
+
+The isolated Django/Vite capture services reached HTTP 200 on their private
+ports before the browser bind was attempted. Only their exact captured process
+trees were stopped; 8124 and 5274 were confirmed closed. The exact disposable
+root and all three `tmp/wa004_*` fixture/configuration files were removed and
+their absence confirmed. The initial sandboxed process-tree stop was denied;
+an approved escalation terminated only those recorded PIDs and children so the
+disposable logs could be removed.
+
+### Resumption validation
+
+```text
+.venv\\Scripts\\python.exe scripts\\validate-harness.py
+PASS: Watchalot harness validation passed: 3 specialist profiles, 6 skills,
+and canonical 13-page PRD.
+
+.venv\\Scripts\\python.exe -m unittest scripts\\test_verify.py
+PASS: 4 tests.
+
+.\\scripts\\verify.ps1 (captured interactive session)
+PASS: explicit VERIFY_EXIT=0; final line "Watchalot agent-kit verification
+passed." Backend: 62 tests, 1 Windows-only symlink skip. Frontend: 21 tests,
+lint and build passed; coverage 87.29% statements, 86.18% branches, 89.74%
+functions, and 100% lines.
+```
+
+The pre-plan-write `git -c safe.directory=<workspace> diff --check e339d0d`
+and `git -c safe.directory=<workspace> diff --name-status e339d0d` each exited
+0 with no output because the current workspace matched that baseline at that
+point. Final baseline diff evidence is rerun after this documentation update.
+The PNG remains absent. The plan remains active and blocked pending a functional
+in-app browser or separately authorized compatible browser environment, then
+Architect conformance and independent review. Publication/deployment/exact-SHA
+CI remain separate and unauthorized.
+
+## Coordinated in-app-browser capture success (2026-08-18)
+
+The preceding unavailable-`iab` attempt remains historical evidence. A
+coordinated in-app-browser binding then navigated the same isolated synthetic
+capture service at an unused loopback frontend port. The capture-only state had
+one age-attested synthetic user with an unusable password, unique capture-only
+session/CSRF cookies, and auto-session middleware immediately after Django
+authentication. No password was typed/transmitted; no age form was submitted;
+no real identity, provider, or external data was used.
+
+Before capture, the in-app browser recorded `innerWidth=390` and
+`innerHeight=844`. Document and body client/scroll widths were each 375, so
+there was no horizontal overflow. It visibly showed `Log out`, the local-demo
+non-binding banner, and the usable `Quick navigation` links Home, Collection,
+and Alerts (each 44px high). A viewport-only (`fullPage:false`) 390x844 clip
+was captured after the password form; the coordinated runtime converted that
+capture format-only to PNG without changing its dimensions.
+
+The adopted evidence is
+`docs/evidence/WA-004-authenticated-mobile-390x844.png`. Independent visual
+inspection confirms the authenticated UI, `Log out`, the banner, visible
+mobile navigation, and absence of a form, password, token, real identity, or
+error state. Independent PNG parsing confirms IHDR `390x844`, 381699 bytes,
+and SHA-256
+`b263d002f6ac33ee62339054895f20ceb268541a88d586c3800e4b1f9d4be72e`.
+
+Only the two recorded capture process trees (Django 5524 and Vite command tree
+26504) were terminated after adoption. The exact `tmp/wa004-capture` root and
+all temporary capture settings/middleware/Vite files were removed; the capture
+ports 8125 and 5275 were confirmed closed. No application, workflow, test,
+dependency, provider, PRD, Git, or local demo state was changed.
+
+Criterion 5 is now satisfied by the adopted untracked local evidence artifact, subject
+to Architect conformance and independent review. The plan remains active; its
+previous browser limitation is superseded only for this capture environment,
+not erased.
+
+Final `git diff --check e339d0d` exited 0 (with only Git's LF-to-CRLF working
+copy notice for this Markdown plan). Final `git diff --name-status e339d0d`
+listed only `M docs/exec-plans/active/WA-004-release-readiness.md`; Git does
+not include the new untracked PNG in `diff --name-status`, so `git status
+--short --ignored` separately confirmed exactly the modified plan and
+`?? docs/evidence/` evidence directory. There are no staged paths. This is the
+expected bounded candidate set: the active plan and the single evidence PNG.
+
+## Final local completion evidence (2026-08-18)
+
+- Architect final verdict: `CONFORMS`.
+- Independent Reviewer final verdict: `APPROVE`.
+- Lead decision: WA-004 local implementation scope is complete and this plan
+  may move to `completed/`.
+
+The completed local candidate consists only of this plan's final lifecycle
+record and `docs/evidence/WA-004-authenticated-mobile-390x844.png`. The PNG
+remains an adopted, untracked local evidence artifact until separately
+authorized publisher work stages a reviewed candidate. Exact-SHA CI,
+publication, branch creation, commit, push, deployment, and merge remain
+external, separately authorized gates; local completion makes none of those
+claims or changes.
