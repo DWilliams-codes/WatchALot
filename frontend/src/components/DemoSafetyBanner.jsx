@@ -1,0 +1,1 @@
+export default function DemoSafetyBanner({meta}){return <p className="safety" role="status" aria-live="polite">{meta?.message||"Local demo only. Transactions are non-binding. No funds move. Identity, watch authentication, valuation, shipping, external-market, email, push, and AI providers are disabled."}</p>}

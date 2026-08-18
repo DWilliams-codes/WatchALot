@@ -1,0 +1,1 @@
+export default function OfferPanel(){return <section aria-label="Demo offer" className="trust-panel"><p className="eyebrow">Server-controlled demo workflow</p><p>Offers expire after 24 hours and are non-binding local demonstrations. Only the server decides offer state.</p></section>}

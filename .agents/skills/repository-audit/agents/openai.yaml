@@ -1,0 +1,4 @@
+interface:
+  display_name: "Repository Audit"
+  short_description: "Audit repository state without writes"
+  default_prompt: "Use $repository-audit to inventory Watchalot evidence and gaps without modifying files."

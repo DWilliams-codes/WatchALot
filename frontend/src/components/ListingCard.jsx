@@ -1,0 +1,1 @@
+export default function ListingCard({listing}){return <article className="watch-card"><p className="eyebrow">Local API listing</p><h2>{listing?.watch?.brand} {listing?.watch?.model}</h2><p>Local demo listing; non-binding.</p></article>}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Security Review"
+  short_description: "Review Watchalot security and privacy boundaries"
+  default_prompt: "Use $security-review to perform a read-only Watchalot threat and security review with actionable findings."

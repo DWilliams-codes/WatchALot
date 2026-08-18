@@ -1,0 +1,4 @@
+interface:
+  display_name: "Watchalot Evaluation"
+  short_description: "Evaluate synthetic identification and valuation output"
+  default_prompt: "Use $watchalot-evaluation to assess synthetic Watchalot identification, valuation, confidence, and provenance evidence."

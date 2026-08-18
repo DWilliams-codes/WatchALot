@@ -1,0 +1,1 @@
+export const LoadingState=()=> <p className="feedback-state" role="status">Loading local demo data.</p>; export const EmptyState=({label="Nothing here yet."})=><p className="feedback-state">{label}</p>;

@@ -1,0 +1,12 @@
+# Local-only Watchalot demo artifacts. The canonical PDF and source remain tracked.
+.venv/
+.coverage
+__pycache__/
+*.py[cod]
+backend/db.sqlite3
+db.sqlite3
+local_media/
+frontend/node_modules/
+frontend/coverage/
+frontend/dist/
+tmp/
