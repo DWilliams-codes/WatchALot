@@ -26,7 +26,8 @@ jobs:
           node-version: "22.17.1"
       - name: Report candidate SHA
         shell: pwsh
-        run: Write-Host "Candidate SHA: ${{ github.sha }}"
+        run: |
+          Write-Host "Candidate SHA: ${{ github.sha }}"
       - name: Create isolated CI environment
         shell: pwsh
         run: |

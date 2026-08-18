@@ -316,11 +316,25 @@ def validate_ci_workflow() -> None:
     for term in required:
         if term not in text:
             fail(relative, f"missing required CI contract {term!r}")
+    if not candidate_sha_run_block_is_well_formed(text):
+        fail(relative, "Report candidate SHA must use the approved indented block scalar form")
     forbidden = ("secrets.", "deploy", "publish", "stripe", "kyc", "openai", "marketplace")
     lowered = text.lower()
     for term in forbidden:
         if term in lowered:
             fail(relative, f"forbidden CI capability {term!r}")
+
+
+def candidate_sha_run_block_is_well_formed(text: str) -> bool:
+    """Narrow structural check for one approved workflow fragment, not YAML parsing."""
+    return bool(re.search(
+        r'^      - name: Report candidate SHA\r?\n'
+        r'^        shell: pwsh\r?\n'
+        r'^        run: \|\r?\n'
+        r'^          Write-Host "Candidate SHA: \$\{\{ github\.sha \}\}"\r?$',
+        text,
+        flags=re.MULTILINE,
+    ))
 
 
 def main() -> int:

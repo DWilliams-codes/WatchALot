@@ -29,6 +29,11 @@ then invokes the same deterministic PowerShell wrapper used locally. It reports
 the evaluated `github.sha` and has no configured secret, provider, deployment,
 or publication step.
 
+The local harness uses a dependency-free, narrow structural check for the
+approved indented block-scalar `Report candidate SHA` command. It supplements
+but cannot replace GitHub Actions' authoritative YAML parser or an exact-SHA
+remote workflow run.
+
 The workflow is configuration, not CI evidence. After separate authorization to
 create and publish a candidate, every configured job must pass for that exact
 candidate SHA before the Lead can make a publication or merge decision. Local

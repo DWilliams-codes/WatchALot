@@ -16,6 +16,13 @@ verify_module = importlib.util.module_from_spec(SPEC)
 sys.modules[SPEC.name] = verify_module
 SPEC.loader.exec_module(verify_module)
 
+HARNESS_PATH = Path(__file__).with_name("validate-harness.py")
+HARNESS_SPEC = importlib.util.spec_from_file_location("watchalot_harness", HARNESS_PATH)
+assert HARNESS_SPEC and HARNESS_SPEC.loader
+harness_module = importlib.util.module_from_spec(HARNESS_SPEC)
+sys.modules[HARNESS_SPEC.name] = harness_module
+HARNESS_SPEC.loader.exec_module(harness_module)
+
 
 class VerifyTest(unittest.TestCase):
     """Proves ordering, aliases, and child failure propagation."""
@@ -57,6 +64,14 @@ class VerifyTest(unittest.TestCase):
             with self.assertRaises(SystemExit) as raised:
                 verify_module.run(["example"])
         self.assertEqual(raised.exception.code, 17)
+
+    def test_candidate_sha_report_uses_only_approved_block_scalar_shape(self) -> None:
+        workflow = (Path(__file__).parents[1] / ".github/workflows/verify.yml").read_text(encoding="utf-8")
+        approved = 'run: |\n          Write-Host "Candidate SHA: ${{ github.sha }}"'
+        self.assertTrue(harness_module.candidate_sha_run_block_is_well_formed(workflow))
+        self.assertFalse(harness_module.candidate_sha_run_block_is_well_formed(workflow.replace(approved, 'run: Write-Host "Candidate SHA: ${{ github.sha }}"')))
+        self.assertFalse(harness_module.candidate_sha_run_block_is_well_formed(workflow.replace('          Write-Host "Candidate SHA: ${{ github.sha }}"', '        Write-Host "Candidate SHA: ${{ github.sha }}"')))
+        self.assertFalse(harness_module.candidate_sha_run_block_is_well_formed(workflow.replace('          Write-Host "Candidate SHA: ${{ github.sha }}"\n', '')))
 
 
 if __name__ == "__main__":
